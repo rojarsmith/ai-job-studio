@@ -14,6 +14,9 @@ Selectors, field names, limits, quirks, working recipes and **dead ends**. Publi
 | Ashby job boards (jobs.ashbyhq.com) | [ashby.md](ashby.md) |
 | Yourator (yourator.co) | [yourator.md](yourator.md) |
 | Microsoft Careers (apply.careers.microsoft.com) | [microsoft.md](microsoft.md) |
+| 电鸭 Eleduck (eleduck.com) | [eleduck.md](eleduck.md) |
+| Vettedlance (vettedlance.com) | [vettedlance.md](vettedlance.md) |
+| DataAnnotation (app.dataannotation.tech) | [dataannotation.md](dataannotation.md) |
 
 ## Rules for whoever touches a site (human or `modes/profile-sync.md`)
 
