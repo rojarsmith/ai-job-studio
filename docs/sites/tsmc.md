@@ -2,7 +2,7 @@
 
 Verified live 2026-10-31 and 2026-11-01 (English UI, `en_US`). The platform looks like Avature: `SearchJobs`, `JobDetail?jobId=N`, numeric form field names.
 
-- **Auth**: log in by hand. When logged in the header shows the candidate name and a "My Profile" link. Nothing here stores or types credentials.
+- **Auth**: log in by hand. When logged in the header shows the candidate name and a "My Profile" link. Nothing here stores or types credentials. The session expires: `/Profile` then redirects to `/en_US/careers/Login` and the header shows "Sign In" instead of "My Profile". Check this before starting a batch of applications.
 - **URLs**: `/en_US/careers/Profile` (read-only view, file Download/Delete, "Positions Applied" with "Update Application"), `/en_US/careers/ProfileEdit` (one long form, buttons `Cancel` / `Save`), `/en_US/careers/SearchJobs`, `/en_US/careers/JobDetail?jobId=<n>`. A permanent "Register your profile on TSMC Talent Pool" posting exists as a job detail.
 - **Data model** (what the profile has): Personal Information, Resume Keywords, Work History rows, Education rows, Attachments. **There is no free-text description per job, no skills list, no summary.** The resume file is the only place for achievements, so keep the PDF current.
   - Personal: last name, first name, cell phone, second phone, email, second email, mailing address (single text field).
@@ -42,3 +42,13 @@ Verified live 2026-10-31 and 2026-11-01 (English UI, `en_US`). The platform look
 - **Step 3**: reference check, at least two people, one a supervisor or teacher; rows `3036-<1..6>-<row>` (name, relationship, company, title, email, phone). They are third parties: confirm they still agree before submitting.
 - **Validation** appears only on `Continue`/`Submit`, as a banner "There are some errors" plus per-field messages; it stays on the same step.
 - **Dead ends**: choosing a resume from the "Uploaded files" dropdown (it is a list, not a selector); `selectOption` on select2 selects; trusting pre-filled essays (they name the previous posting).
+
+### More from a batch of seven submissions (verified 2026-11-15)
+
+- **Pre-fill follows the most recent submission**: whatever you typed into the last application (essays, achievements, checkboxes) is what the next form opens with. "How did you learn about the position" (`3004`) is not carried over and starts empty every time.
+- **`3004` has a hidden, required follow-up select2 `3005`** (`#fieldSpecContainer3005` loses `hidden` once `3004` has a value). For "TSMC/ESMC/JASM email/official website" the only `3005` option is the same text. Set both, or `Continue` fails.
+- **Optional step-1 fields that do not block**: "referred by a current employee" radio `3007`; three ranking tables `5999-<1..3>-0` (reasons to apply), `6000-*` (reasons to stay in a job), `6001-*` (reasons to leave). There is no salary, notice-period, consent or demographic question anywhere in the three steps.
+- **Preferred work location** checkboxes are `2999[]` with ids `2999_31536` Taiwan, `2999_31537` China, `2999_31538` Japan, `2999_31539` USA, `2999_1111839` Europe, `2999_1111840` "open to overseas assignments". Ids start with a digit: use `[id="2999_31536"]`, not `#2999_31536`, in CSS selectors.
+- **Step 2 work-history rows** keep their order from the profile; match rows by the company select (`3017-20-<row>`, or the free-text `3017-1-<row>` when it says "Others") before filling `3017-11-<row>`. Achievements of about 1,400 characters are accepted.
+- **Uploading a resume in step 2** (`input[name="file_3029"]`) attaches it to that application **and adds it to the profile for good**. The next form lists it under "Previously saved files" in the (disabled) dropdown. One tailored CV per application therefore leaves one more file in `/Profile` each time. Delete old ones there by hand if wanted; nothing here shows whether deleting a file also removes it from an application already sent, so it was left alone.
+- **Step changes can be full page loads** (seen on step 2 → 3 after a file was chosen). Playwright's `click` may time out waiting for navigation. For `Submit`, dispatch one DOM click (`el.evaluate(e => setTimeout(() => e.click(), 0))`) and wait about 8 s; do not click again as a fallback, or you risk a second submit. `/Success?jobId=<n>` follows, and `/Profile` lists each posting once under "Positions Applied" with the day's date.

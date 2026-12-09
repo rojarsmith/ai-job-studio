@@ -50,6 +50,21 @@ form lives under `apply.careers.microsoft.com`. The old `jobs.careers.microsoft.
     qualification restated as a yes/no. Clicking the label works. *Acknowledgment*: three required checkboxes
     (`Acknowledgment_q_cust_disclaimer`, `…disclaimer2`, `…Candidatecodeofconduct`).
   - Validation messages are `[role=alert]` elements; `Submit application` is never disabled, it just refuses while alerts exist.
+  - (verified 2026-11-15) The resume field is itself a combobox (`#input-3`) whose value turns into the uploaded file's name;
+    the re-parse takes several seconds, so poll that value instead of a fixed wait. A posting with a single location arrives with
+    that location's chip already selected. Saved answers (legal name, address, candidate and self-identification questions)
+    are prefilled from the previous application, so check every prefilled value against the facts rather than trusting it.
+  - Address "cannot be left blank" alerts can come back after another field re-renders the form (choosing a location or a
+    work-authorization answer), even though the inputs still show the values: set Address / City / Postal Code again through
+    the native setter as the last step before submit, then confirm no `[role=alert]` remains.
+  - Combobox ids (`input-NN`) shift between postings and when the form re-renders after an answer; a click script that holds a
+    stale locator fails with "Element is not attached to the DOM", and an option click sometimes does not commit on the first
+    try (value still empty). Re-read the ids from the labels and re-check the value after each pick.
+  - Work Authorization - United States: two Yes/No comboboxes ("legally authorized to work…", "…require the company's
+    sponsorship…"). Self-identification: Ethnicity/Race, Gender, U.S. Armed Forces Status, Veteran Status, each with
+    "I prefer not to answer". No cover-letter field on the form. An invisible reCAPTCHA is on the page but did not challenge.
+  - For the U.S. date rule, re-render the tailored `cv.md` without the Education date lines (keep the same ATS file name) and
+    upload that copy; the workspace files stay unchanged.
   - The session can drop between applications (the header shows "Sign in"); the person signs in again by hand.
 - **Dead ends**: `jobs.careers.microsoft.com/global/en/search?…` redirects to the new site and shows nothing; `gcsservices`
   search API fails from the page (CORS) and from Node; `/api/apply/v2/jobs?domain=microsoft.com` (generic Eightfold endpoint) answers

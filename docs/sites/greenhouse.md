@@ -21,3 +21,11 @@ Verified live 2026-11-01. This is the candidate account that Greenhouse job boar
 - **Noise**: a keyword such as "director" or "head of" brings sales, design, data-science and product-management roles; set `title_include` / `title_exclude` on the source.
 - **Singapore postings are on-site**: a location filter of "singapore" returned only on-site Singapore roles, never a remote one. Remote-Singapore searches need another source.
 - **Remote roles outside the US**: few boards offer them; Canonical (`canonical`) labels them "Home based - Worldwide" or "Home Based - APAC". The other boards' remote roles are US/Canada/UK-only, India-based (a "Remote, India, APAC" label can mean Bengaluru) or individual-contributor. Boards that returned 404: hashicorp, sentry, postman, buffer, doist, toptal, zapier, chainalysis, kraken, miro, hubspot, cloudwalk, temporal, amplitude. A scan only needs the list endpoint with `content=false` and a regex on location plus title (about 3 s a board).
+
+## Job-board application forms (verified 2026-11-16)
+
+- **Email security code**: some boards (seen on Stripe's embedded form) answer `Submit application` with "A verification code was sent to <email>. To submit your application, enter the 8-character code" and a `Security code` field. The form stays filled in the tab; the person reads the mail and types the code. Treat it like 2FA: an automated run stops there.
+- **Autofill leftovers**: a board that recognises the email can preload a resume from an earlier application and put the tailored CV into the Cover Letter slot. Check both upload labels before submit and replace them.
+- **School selects** are a fixed list of universities; schools outside it are not found by typing part of the name, only `Other` matches. Gender can come preselected from a saved profile, so set every self-identification select on purpose.
+- **Questions with no answer in the workspace**: required "zip code of your primary residence" (Samsara) has no source fact; stop rather than guess.
+- **Pipeline state**: `apply.mjs` accepts a `tailored` row for login-free sites but the state machine only allows `prepared → filled`, so the run dies with "illegal transition tailored → filled" and the row turns `needs_human`. Run `node scripts/prepare.mjs greenhouse` (and `ashby`) first; it moves their tailored rows to `prepared`.
