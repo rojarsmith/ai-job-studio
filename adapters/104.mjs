@@ -48,7 +48,9 @@ export async function searchCompanies(cfg) {
   const out = [];
   const keywords = c.keywords?.length ? c.keywords : [''];
   for (const legal of [...new Set(targets)]) {
-    const co = await resolveCompany(legal);
+    // One employer the company search rejects (HTTP 400 on a very long name) must not end the whole list.
+    let co = null;
+    try { co = await resolveCompany(legal); } catch (e) { console.error(`[104] company search failed for ${legal}: ${e.message.slice(0, 80)}`); }
     await politeDelay();
     if (!co) { console.error(`[104] employer not found on 104: ${legal}`); continue; }
     for (const keyword of keywords) {

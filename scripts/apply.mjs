@@ -88,6 +88,8 @@ try {
 
   if (dry) { console.log(`[apply] dry-run: nothing typed, filled.json written`); }
   else {
+    // Login-free sites accept a tailored row; the state machine still goes tailored → prepared → filled.
+    if (row.state === 'tailored') transition(row, 'prepared', 'no login needed');
     transition(row, 'filled', `fields=${plan.length} confirm=${needs.length}`);
     writePipeline(pipeline);
     const gate = await adapter.submit_gate(session.page);
