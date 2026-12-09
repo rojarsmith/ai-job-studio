@@ -17,3 +17,10 @@ test('atsCheck fails a cover letter that hedges', () => {
   const md = '# Ada Example\n\nada@example.com\n\nDear team,\n\nTo be candid, I lack Kafka.\n';
   assert.ok(atsCheck(md, { kind: 'cover' }).problems.some((p) => p.startsWith('volunteers a gap')));
 });
+import { mentions } from '../lib/ats.mjs';
+test('Han keywords match inside a sentence; Latin keywords keep word boundaries', () => {
+  assert.ok(mentions('我主導公司第一筆數位轉型案', '數位轉型'));
+  assert.ok(mentions('熟悉 Java 與 Kafka', 'Kafka'));
+  assert.equal(mentions('Javascript only', 'Java'), false);
+  assert.ok(mentions('使用Kafka串流', 'Kafka'));
+});
