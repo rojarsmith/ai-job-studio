@@ -4,7 +4,7 @@
 //   node scripts/retro.mjs [--week YYYY-WW] [--note "..."]...
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadConfig } from '../lib/config.mjs';
+import { loadConfig, localDate } from '../lib/config.mjs';
 import { P } from '../lib/paths.mjs';
 import { readPipeline } from '../lib/pipeline.mjs';
 import { readTracker } from '../lib/tracker.mjs';
@@ -21,7 +21,7 @@ const { rows } = readPipeline();
 const tracker = readTracker().rows;
 const log = readTsv(P.data('status-log.tsv'));
 const scansAll = readTsv(P.data('scan-history.tsv'));
-const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+const since = localDate(new Date(Date.now() - 7 * 86400000));
 const scans = scansAll.filter((s) => s.date >= since);
 const sessions = readSessions();
 

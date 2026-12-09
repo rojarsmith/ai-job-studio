@@ -6,7 +6,7 @@
 //   to generated/data/discover-audit.tsv, so the screens can be tuned from evidence.
 // --recheck: liveness-check open rows older than thresholds.liveness_recheck_days; closed rows → skip.
 import fs from 'node:fs';
-import { loadConfig, today } from '../lib/config.mjs';
+import { loadConfig, today, localDate } from '../lib/config.mjs';
 import { P } from '../lib/paths.mjs';
 import { readPipeline, writePipeline, transition } from '../lib/pipeline.mjs';
 import { isDuplicate } from '../lib/dedup.mjs';
@@ -87,7 +87,7 @@ for (const [source, cfg] of Object.entries(portals.sources ?? {})) {
 
 if (flag('--recheck') || flag('--recheck-all')) {
   const days = thresholds.liveness_recheck_days ?? 7;
-  const cutoff = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+  const cutoff = localDate(new Date(Date.now() - days * 86400000));
   const targets = pipeline.rows.filter((r) => OPEN_PRE_APPLY.includes(r.state) && (flag('--recheck-all') || r.found <= cutoff));
   console.log(`[liveness] checking ${targets.length} open rows`);
   for (const r of targets) {
