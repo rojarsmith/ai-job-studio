@@ -70,3 +70,9 @@ form lives under `apply.careers.microsoft.com`. The old `jobs.careers.microsoft.
   search API fails from the page (CORS) and from Node; `/api/apply/v2/jobs?domain=microsoft.com` (generic Eightfold endpoint) answers
   403 "Not authorized for PCSX"; `document.body.innerText` on this site drops every letter "s" (a font trick), so match on
   `textContent` or on the DOM, not on `innerText` strings.
+
+## Profile maintenance (verified 2026-12-09)
+
+- **Profile page** `https://apply.careers.microsoft.com/careers/profile?domain=microsoft.com`: basic info, About, Skills, Education, Experience, certificates, all parsed from an uploaded resume. Long role descriptions are cut with `Show More`; click every `Show More` before searching the text.
+- **Editing a role**: buttons carry `aria-label="Edit <title> experience"` (several roles can share a title; the first is the most recent). Playwright `click()` on them timed out; a DOM `el.click()` opens the form. The description is a plain `<textarea>` (over 4,000 characters were accepted): read `inputValue()`, replace the fragment, `fill()`, then `Save`; reload and expand `Show More` to confirm.
+- **Resume Manager** (button on the profile page) opens a side panel "Resumes and documents" (`[role=dialog]`) with tabs Resume / Other documents, one `input[type=file]` (`.pdf,.doc,.docx,.txt,.rtf`) and a list, newest first, each row with view / download / delete buttons (`aria-label="Delete file: <name>"`). `setInputFiles` uploads at once ("Working on it…", then "Uploaded on <date>" after about 20 s); it did not re-parse or change the profile fields. Delete runs immediately, with no confirmation. Files with the same name are kept side by side; the newest is the one application forms preselect.
