@@ -18,6 +18,7 @@ Selectors, field names, limits, quirks, working recipes and **dead ends**. Publi
 | Vettedlance (vettedlance.com) | [vettedlance.md](vettedlance.md) |
 | DataAnnotation (app.dataannotation.tech) | [dataannotation.md](dataannotation.md) |
 | Google Careers (google.com/about/careers) | [google-careers.md](google-careers.md) |
+| micro1 (jobs.micro1.ai) | [micro1.md](micro1.md) |
 
 ## Rules for whoever touches a site (human or `modes/profile-sync.md`)
 
