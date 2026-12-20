@@ -185,7 +185,7 @@ Patchright then attaches over CDP; nothing about the browser's fingerprint chang
 
 ### Keeping profiles on job sites current
 
-`node scripts/resume-pdf.mjs` renders `source/cv*.md` to ATS-named PDFs (`<Name>-<Title>-CV.pdf`, one per language) after applying `source/redact.yml`, the list of things you never want published (lines to drop, clauses to cut, patterns that must not survive). `modes/profile-sync.md` walks a site's profile page in your attached Chrome through `node scripts/tab-run.mjs` and tells you which documents it wanted that `original/` does not have. What is known about each site (selectors, limits, dead ends) lives in [docs/sites/](docs/sites/README.md); every run reads the note first and writes back what it learned, so the next run does not pay for the same exploration.
+`node scripts/resume-pdf.mjs` renders `source/cv*.md` to ATS-named PDFs (`<Name>-<Title>-CV.pdf`, one per language) after applying `source/redact.yml`, the list of things you never want published (lines to drop, clauses to cut, patterns that must not survive); `--in <file.md>` renders one other variant, such as a contractor CV, the same way. `modes/profile-sync.md` walks a site's profile page in your attached Chrome through `node scripts/tab-run.mjs` and tells you which documents it wanted that `original/` does not have. What is known about each site (selectors, limits, dead ends) lives in [docs/sites/](docs/sites/README.md); every run reads the note first and writes back what it learned, so the next run does not pay for the same exploration.
 
 ### Pay intelligence
 

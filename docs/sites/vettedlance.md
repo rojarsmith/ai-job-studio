@@ -21,6 +21,11 @@ Contractor marketplace for AI-lab work (coding evaluation, RL environments). Che
 - `/dashboard/profile#photo` has two image inputs: `input[accept="image/*,.heic,.heif"]` (from files) and one with `capture="user"` (camera). `setInputFiles` on the first opens a "Crop your photo" dialog; click 「Save photo」. The Required badge then disappears.
 - Photo rules on the page: a recent photo of the person only, face about 60% of the frame, no filters, cartoons, avatars, stock images or someone else. Identity and credential checks follow later.
 
+## Profile CV (checked 2026-12-20)
+
+- `/dashboard/profile` has a "CV / résumé (optional)" block: "On file: <file name> · Download", a file input (PDF or Word, up to 5 MB) and 「Save CV」. The public profile never shows the CV.
+- The file on record is served at `/files/cv/<id>` (the "Download" link). To check which local file is on record without saving anything, fetch it in-page with `credentials: 'include'`, hash it with `crypto.subtle.digest('SHA-256', …)`, and compare the hash and byte size with the local PDFs. The upload keeps the original bytes, so an identical hash means the same file.
+
 ## Submitting (worked)
 
 - With the photo saved, fill the form, tick the consent box with `locator('label', { hasText: 'My details are accurate' }).locator('input[type=checkbox]').check()`, wait for any "Uploading your file…" overlay to finish first (it intercepts clicks and makes `check()` time out), click 「Submit application」, and wait about 15 s. The page then shows "Application sent".
