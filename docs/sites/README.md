@@ -11,6 +11,7 @@ Selectors, field names, limits, quirks, working recipes and **dead ends**. Publi
 | Cake (cake.me) | [cake.md](cake.md) |
 | LinkedIn | [linkedin.md](linkedin.md) |
 | Wellfound | [wellfound.md](wellfound.md) |
+| Braintrust | [braintrust.md](braintrust.md) |
 | Upwork | [upwork.md](upwork.md) |
 | MyGreenhouse (my.greenhouse.io) | [greenhouse.md](greenhouse.md) |
 | Ashby job boards (jobs.ashbyhq.com) | [ashby.md](ashby.md) |
