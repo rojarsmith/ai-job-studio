@@ -17,6 +17,7 @@ Selectors, field names, limits, quirks, working recipes and **dead ends**. Publi
 | 电鸭 Eleduck (eleduck.com) | [eleduck.md](eleduck.md) |
 | Vettedlance (vettedlance.com) | [vettedlance.md](vettedlance.md) |
 | DataAnnotation (app.dataannotation.tech) | [dataannotation.md](dataannotation.md) |
+| Google Careers (google.com/about/careers) | [google-careers.md](google-careers.md) |
 
 ## Rules for whoever touches a site (human or `modes/profile-sync.md`)
 
