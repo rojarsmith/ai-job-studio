@@ -13,6 +13,11 @@ AI-training data lab hiring domain experts as contractors (coding evaluation, RL
   - The "tools you have experience with" list on a coding role was simulation and EDA software (Gmsh, OpenFOAM, LAMMPS, Yosys, Verilator, KiCAD …) with an `Other` entry.
 - `Submit` posts to `prod-api.micro1.ai/api/v1/job/portal`, shows `/post/processing` ("Processing your application…") for some seconds, then `/post/success`.
 
+## Reading a job post without the browser
+
+- `jobs.micro1.ai/post/<uuid>` is server-rendered: a plain HTTP GET returns the full description inside the page's script data (`"description":"…"`, HTML with escaped quotes), plus `ideal_hourly_rate.max`. The "Location:" line of the description carries country limits (for example "Remote, Based in United States or Canada").
+- The talent dashboard (`talent.micro1.ai/jobs`) lists cards whose Apply links are `jobs.micro1.ai/post/<uuid>`; cards already applied to read "Applied".
+
 ## After applying
 
 - The success page asks for an AI interview: voice with camera, microphone and screen sharing, "up to 9 minutes" on the role seen, with a last date about 48 hours after submitting. The same link is emailed. The person takes it; the tools do not.
