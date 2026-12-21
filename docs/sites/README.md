@@ -23,6 +23,10 @@ Selectors, field names, limits, quirks, working recipes and **dead ends**. Publi
 | Google Careers (google.com/about/careers) | [google-careers.md](google-careers.md) |
 | micro1 (jobs.micro1.ai) | [micro1.md](micro1.md) |
 | Mercor (work.mercor.com) | [mercor.md](mercor.md) |
+| 出任務 Tasker (tasker.com.tw) | [tasker.md](tasker.md) |
+| PRO360 達人網 (pro360.com.tw) | [pro360.md](pro360.md) |
+
+Checked and not worth a note yet (2026-12-21): PTT CodeJob (`ptt.cc/bbs/CodeJob`, public, last [發案] post in September 2026, now mostly [自介] posts); 1111 job search (showed a security verification page to an automated browser, so the run stopped there); `case.104.com.tw` no longer resolves.
 
 ## Rules for whoever touches a site (human or `modes/profile-sync.md`)
 
