@@ -24,6 +24,7 @@ For each report with `score: null`:
 3. If any `deal_breakers` entry from `profile.yml` clearly applies, set `deal_breaker` to that string and `score: 1`. Otherwise `deal_breaker: null`.
    If `profile.yml` has `must_have` entries, each one is a hard requirement (for example the listing venue, allowed cities). A posting that fails any of them gets overall ≤ 2 and the failed entry under knock-outs; if the report cannot show whether it holds (is the employer listed?), say "unverified" and cap at 3.
 4. Overall `score` = your judgement, integer 1 to 5, normally within one point of the rounded mean of the five. Skills and red_flags dominate.
+   If `profile.yml` has `preferences` entries, they are soft: a posting that clearly meets one may get +1 overall (never above 5, never past a `must_have` cap or a deal-breaker); name the preference in the rationale.
 5. `action`: `apply` if score ≥ 4, `maybe` if 3, else `skip`. (`scripts/score-apply.mjs` re-checks this against `source/thresholds.yml`.)
 6. Write the frontmatter fields: `score`, `action`, `scores.{skills,seniority,location,compensation,red_flags}`, `deal_breaker`, `scored_by: llm`, `scored_at: <ISO time>`.
 7. Replace the placeholder under `## Score` with:
