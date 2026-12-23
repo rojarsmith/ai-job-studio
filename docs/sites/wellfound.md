@@ -28,6 +28,8 @@ Checked 2026-12-20 in an existing signed-in Chrome tab. For background work, att
 
 Each section has its own form. Fill the visible input, blur, and use Save in the same form if offered. Reopen the section and compare persisted values. A changed counter alone does not confirm a save. Social links in Overview can use icons and internal redirects. Verify the actual URL in the edit field. Keep individual profile URLs, salaries, contact details and application history in the private workspace.
 
+Checked 2026-12-23: work entries on `/profile/edit` show shortened text ("Read more"). Each has an `Edit` link that opens an inline form with `[name=title]`, `[name=description]` and `Save`. A resume upload saves at once ("Your resume has been updated!"), then the site reads it and only offers additions; it does not overwrite the profile.
+
 ## Applying from a job page
 
 Checked 2026-12-20 with a signed-in account. Use the specific role URL and check the employer and title against the requested role. Check [Applied](https://wellfound.com/jobs/applications) for an existing entry before sending.

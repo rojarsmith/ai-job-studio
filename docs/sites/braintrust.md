@@ -44,3 +44,8 @@ Checked 2026-12-20 in an attached Chrome session. Start from [For Talent](https:
 
 - Leaving the booking calendar blank triggered a confirmation after **Send application**. **Okay** proceeded without a calendar and submitted the proposal. Check the dialog text before confirming.
 - The success dialog showed **APPLICATION RECEIVED** while the original form and submit button remained visible. Avoid resubmitting. Follow **View application** to **My work → Applications** and verify the title and proposed rate for each entry. A receipt confirms platform submission only.
+
+## Replacing the resume and editing work history (verified 2026-12-23)
+
+- `/profile/resume`: set the file on `input[aria-label="Choose resume PDF"]`. The page uploads, then checks the file; `Save` appears only after that (about 10 s). Leaving earlier raises a `beforeunload` dialog and nothing is stored.
+- On `/profile` each work entry has its own `Edit`, which opens inline with `Save changes`. Replacing the resume did not change the work entries.

@@ -21,3 +21,8 @@ AI-training data lab hiring domain experts as contractors (coding evaluation, RL
 ## After applying
 
 - The success page asks for an AI interview: voice with camera, microphone and screen sharing, "up to 9 minutes" on the role seen, with a last date about 48 hours after submitting. The same link is emailed. The person takes it; the tools do not.
+
+## Profile page (verified 2026-12-23)
+
+- `/profile` on `talent.micro1.ai`: `[aria-label="Edit about section"]` opens a Quill editor (`contenteditable`, not a textarea) with `Save changes`; `[aria-label="Edit resume"]` opens a dialog with one PDF input (up to 5 MB) and `Save`.
+- The site keeps its own file name for the resume whatever the upload is called. Confirm a replacement by the "Last updated" time. The About text and education stayed as they were after an upload.
