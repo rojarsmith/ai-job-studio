@@ -85,6 +85,7 @@ Preparing and applying (S4, S5), with you next to the window:
 node scripts/prepare.mjs 104            # S4  open 104 in your Chrome; auto-login from credentials if enabled, else wait for you; tailored → prepared
 node scripts/prepare.mjs 104 --check    #     just report the login state
 node scripts/apply.mjs 008 --dry-run    # S5  open the form, scan it, write generated/applications/008/filled.json; nothing typed
+node scripts/apply.mjs 008 --resume "<name>"   # S5  sites with several online resumes (104): which one to send; or online_resume in the report
 node scripts/apply.mjs 008              # S5  fill text / select / upload; checkbox, radio and knock-out questions are listed for you;
                                         #     then it waits: you review, answer those, press submit in the window, type "submitted"
 ```

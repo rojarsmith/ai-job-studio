@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>104 apply window (structure only)</title>
+<div class="form-element-inputbox select-resume"><div class="form-element-tag-region" tabindex="0">
+  <div class="form-control form-control--category-menu"><span class="text-region">Resume B</span><i class="jb_icon_down"></i></div>
+  <div class="multiselect__content-wrapper" style="display:none"><ul class="multiselect__content">
+    <li class="multiselect__element"><span class="multiselect__option">Resume B</span></li>
+    <li class="multiselect__element"><span class="multiselect__option">Resume A</span></li>
+    <li class="multiselect__element"><span class="multiselect__option">Resume A 2</span></li>
+  </ul></div>
+</div></div>
+<textarea></textarea>
+<script>
+  const list = document.querySelector('.multiselect__content-wrapper'), shown = document.querySelector('.text-region');
+  document.querySelector('.form-control').addEventListener('click', () => { list.style.display = 'block'; });
+  for (const o of document.querySelectorAll('.multiselect__option')) o.addEventListener('click', () => { if (location.search !== '?stuck') shown.textContent = o.textContent; list.style.display = 'none'; });
+</script>

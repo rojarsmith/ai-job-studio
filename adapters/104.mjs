@@ -159,7 +159,7 @@ export async function login(page, creds) { return genericLogin(page, creds, SITE
 export function apply_url(job) { return SITE().apply_url_template.replace('{id}', jobIdOf(job.url) ?? ''); }
 // 應徵 is a <span>, repeated in banners and sticky bars: click the topmost visible one, then wait for the modal's textarea.
 // Nothing is sent until 確認送出, which stays with the human.
-export async function open_form(page) {
+export async function open_form(page, { resume = null } = {}) {
   await page.waitForTimeout(3000);
   if (await page.getByText('今日已應徵').count()) throw new Error('104 shows 今日已應徵: already applied, nothing to fill');
   const spans = page.locator('span').filter({ hasText: /^應徵$/ }).locator('visible=true');
@@ -167,7 +167,32 @@ export async function open_form(page) {
   for (let i = 0, n = await spans.count(); i < n; i++) { const b = await spans.nth(i).boundingBox(); if (b && b.y < bestY) { bestY = b.y; best = spans.nth(i); } }
   if (!best) return false;
   await best.click();
-  try { await page.locator('textarea').locator('visible=true').first().waitFor({ state: 'visible', timeout: 15000 }); return true; } catch { return false; }
+  try { await page.locator('textarea').locator('visible=true').first().waitFor({ state: 'visible', timeout: 15000 }); } catch { return false; }
+  console.log(`[104] online resume: ${await choose_resume(page, resume)}`);
+  return true;
+}
+// 選擇履歷 lists every online resume and preselects the one edited last, open or closed, so the site default can be the wrong one.
+// It is a vue-multiselect, not a <select>: the options stay in the DOM while the list is closed.
+export async function choose_resume(page, name = null) {
+  const box = page.locator('.select-resume').first();
+  await box.locator('.text-region').first().waitFor({ state: 'visible', timeout: 10000 });
+  const current = async () => (await box.locator('.text-region').first().innerText()).trim();
+  const names = (await box.locator('.multiselect__option').allTextContents()).map((s) => s.trim()).filter(Boolean);
+  if (!name) {
+    if (names.length > 1) throw new Error(`104 offers ${names.length} online resumes (${names.join(' | ')}): say which one with --resume "<name>", online_resume in the report, or 104.resume in source/sites.yml`);
+    return current();
+  }
+  const at = names.indexOf(name);
+  if (at < 0) throw new Error(`104 has no online resume named "${name}" (found: ${names.join(' | ')})`);
+  if (names.lastIndexOf(name) !== at) throw new Error(`104 has two online resumes named "${name}": rename one`);
+  if ((await current()) !== name) {
+    await box.locator('.form-control').first().click();
+    await box.locator('.multiselect__option').filter({ visible: true }).nth(at).click();
+    await page.waitForTimeout(300);
+  }
+  const got = await current();
+  if (got !== name) throw new Error(`104 still shows the online resume "${got}" after choosing "${name}"`);
+  return got;
 }
 // The modal's one textarea is 自我推薦信 (limit 2000 characters); the resume is the 104 online resume, no upload.
 export const cover_letter_field = { only_textarea: true, max_chars: 2000 };

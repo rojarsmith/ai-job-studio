@@ -3,6 +3,8 @@
 // and the PDFs; never touches checkbox, radio, CAPTCHA or any knock-out question; never submits.
 //   node scripts/apply.mjs <NNN>               fill, then wait for you to review + submit in the window
 //   node scripts/apply.mjs <NNN> --dry-run     open the form, scan + plan only, write filled.json, no typing
+//   --resume "<name>"                          which online resume to send, on sites that keep several (104); without it:
+//                                              online_resume in the report's front matter, then <site>.resume in sites.yml
 // Gates: row state prepared (or tailored for login-free sites), daily caps (thresholds.daily_max), duplicate channel
 // in tracker, required fields non-empty after fill. Outcome: state filled → (you type "submitted") → submitted + tracker row.
 import fs from 'node:fs';
@@ -21,9 +23,12 @@ import { openSite, ensureLoggedIn, humanPause } from '../browser/session.mjs';
 import { waitHuman } from '../browser/wait-human.mjs';
 
 const args = process.argv.slice(2);
-const id = args.find((a) => /^\d{3,}$/.test(a));
+const resumeAt = args.indexOf('--resume');
+const resumeArg = resumeAt >= 0 ? args[resumeAt + 1] : null;
+if (resumeAt >= 0 && (!resumeArg || resumeArg.startsWith('--'))) { console.error('[apply] --resume needs the name of an online resume'); process.exit(2); }
+const id = args.find((a, i) => /^\d{3,}$/.test(a) && (resumeAt < 0 || i !== resumeAt + 1));
 const dry = args.includes('--dry-run');
-if (!id) { console.error('usage: node scripts/apply.mjs <NNN> [--dry-run]'); process.exit(2); }
+if (!id) { console.error('usage: node scripts/apply.mjs <NNN> [--dry-run] [--resume "<name>"]'); process.exit(2); }
 
 const pipeline = readPipeline();
 const row = pipeline.rows.find((r) => r.report?.startsWith(`${id}-`));
@@ -59,6 +64,7 @@ const coverMd = fs.existsSync(path.join(dir, 'cover.md')) ? fs.readFileSync(path
 const coverText = coverLetterText(coverMd);
 const coverField = adapter.cover_letter_field ?? {};
 if (coverField.max_chars && coverText.length > coverField.max_chars) { console.error(`[apply] cover letter is ${coverText.length} characters; ${row.source} allows ${coverField.max_chars}. Shorten cover.md first.`); process.exit(1); }
+const resume = resumeArg ?? readReport(row.report).front.online_resume ?? adapter.site_config?.().resume ?? null;
 const fillOpts = { files, texts: { cover_letter: coverText }, onlyTextareaIs: coverField.only_textarea ? 'cover_letter' : null };
 
 // ---- browser ----
@@ -69,7 +75,7 @@ try {
   if (adapter.needs_login) await ensureLoggedIn(session, adapter, { url: adapter.apply_url(job) });
   else await session.page.goto(adapter.apply_url(job), { waitUntil: 'domcontentloaded' });
   await humanPause();
-  if (adapter.open_form && !(await adapter.open_form(session.page))) {
+  if (adapter.open_form && !(await adapter.open_form(session.page, { resume }))) {
     await waitHuman(session.page, `${row.source}: application form not found at ${session.page.url()} — navigate to the form yourself, then press Enter`);
   }
   const fields = await scanForm(session.page);
@@ -130,3 +136,4 @@ try {
   writePipeline(pipeline);
   await session.close();
 }
+process.exit(process.exitCode ?? 0);   // the connection to your Chrome would keep the process alive
