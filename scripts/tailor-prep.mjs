@@ -9,7 +9,7 @@ import { loadConfig } from '../lib/config.mjs';
 import { P, WS } from '../lib/paths.mjs';
 import { writeGuarded } from '../lib/workspace.mjs';
 import { readPipeline } from '../lib/pipeline.mjs';
-import { readReport } from '../lib/report.mjs';
+import { readReport, reportId } from '../lib/report.mjs';
 import { answersSkeleton, answersOverrideSkeleton } from '../lib/tailor.mjs';
 
 const args = process.argv.slice(2);
@@ -23,7 +23,7 @@ if (!fs.existsSync(P.answers)) { writeGuarded(WS, P.answers, answersSkeleton(pro
 let created = 0, existing = 0;
 const targets = rows.filter((r) => r.state === 'scored' && r.report).slice(0, limit);
 for (const row of targets) {
-  const id = row.report.slice(0, 3);
+  const id = reportId(row.report);
   if (onlyId && onlyId !== id) continue;
   const { front } = readReport(row.report);
   if (!['apply', 'maybe'].includes(front.action)) continue;

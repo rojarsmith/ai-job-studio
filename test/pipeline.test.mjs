@@ -4,11 +4,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { parsePipeline, formatRow, writePipeline, readPipeline, transition } from '../lib/pipeline.mjs';
-import { parseReport, buildReport, slug } from '../lib/report.mjs';
+import { parseReport, buildReport, slug, reportId } from '../lib/report.mjs';
 import { dealBreakerHit, decideAction, validateFront } from '../lib/scoring.mjs';
 import { htmlToText } from '../lib/html.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ajs-'));
+
+test('reportId keeps all digits past 999', () => {
+  assert.equal(reportId('001-acme-old.md'), '001');
+  assert.equal(reportId('1001-acme-pm.md'), '1001');
+  assert.equal(reportId('100-acme-pm.md'), '100');
+  assert.equal(reportId(undefined), '');
+});
 
 test('pipeline round-trips rows and keeps header', () => {
   const text = '# Pipeline\n\nnotes\n\n- [ ] https://a/1 | Acme | Backend | greenhouse | 2026-10-29 | discovered | - | -\n- [x] https://a/2 | Acme | Old | 104 | 2026-10-01 | skip | 2 | 001-acme-old.md\n';

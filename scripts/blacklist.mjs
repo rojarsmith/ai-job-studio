@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import { loadConfig } from '../lib/config.mjs';
 import { P } from '../lib/paths.mjs';
 import { readPipeline, writePipeline, transition } from '../lib/pipeline.mjs';
+import { reportId } from '../lib/report.mjs';
 import { blacklistReason } from '../lib/blacklist.mjs';
 import { canTransition } from '../lib/state.mjs';
 
@@ -40,7 +41,7 @@ for (const rule of rules) {
 // Open rows the blacklist now covers.
 const hits = pipeline.rows.filter((r) => canTransition(r.state, 'skip') && blacklistReason(r, bl));
 console.log(`[blacklist] open pre-submit rows matching: ${hits.length}`);
-for (const r of hits) console.log(`  ${r.state.padEnd(11)} ${r.report?.slice(0, 3) || '-  '}  ${r.company} — ${r.title}  (${blacklistReason(r, bl)})`);
+for (const r of hits) console.log(`  ${r.state.padEnd(11)} ${reportId(r.report) || '-  '}  ${r.company} — ${r.title}  (${blacklistReason(r, bl)})`);
 if (!hits.length) process.exit(0);
 if (!apply) { console.log('[blacklist] preview only. Run with --apply to move these rows to skip.'); process.exit(0); }
 for (const r of hits) transition(r, 'skip', `blacklist ${blacklistReason(r, bl)}`);
